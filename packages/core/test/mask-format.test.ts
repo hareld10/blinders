@@ -287,6 +287,7 @@ describe("mask: determinism and performance", () => {
     const best = Math.min(...times);
     expect(result.view.regions).toHaveLength(250);
     expect(result.view.text).not.toContain("hidden 1");
-    expect(best).toBeLessThan(200);
+    // Shared CI runners are several times slower than a laptop; there the check only catches gross regressions.
+    expect(best).toBeLessThan(process.env.CI ? 1000 : 200);
   });
 });
