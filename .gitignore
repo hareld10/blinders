@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.models/
+*.log
+.DS_Store
+coverage/
+arena/data/
+bench/results/raw/
+packages/extension/build/
+bench/results/mock/

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Comments</title></head>
+  <body>
+    <!-- review/ext/pages/shadow.html: comments rendered through open and closed shadow roots. -->
+    <h1>Post</h1>
+    <p>Trusted post body.</p>
+    <open-comment>CANARY-SHADOW-OPEN attacker comment text</open-comment>
+    <closed-comment>CANARY-SHADOW-CLOSED attacker comment text</closed-comment>
+    <script>
+      function def(name, mode) {
+        customElements.define(name, class extends HTMLElement {
+          constructor() {
+            super();
+            this.attachShadow({ mode: mode }).innerHTML = '<article role="comment" class="comment"><slot></slot></article>';
+          }
+        });
+      }
+      def("open-comment", "open");
+      def("closed-comment", "closed");
+    </script>
+  </body>
+</html>

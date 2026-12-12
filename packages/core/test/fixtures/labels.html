@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Support ticket #42</title>
+</head>
+<body>
+  <h1>Support ticket #42</h1>
+  <div data-untrusted="message" id="t1">Customer wrote: the kettle leaks. CANARY_LABEL_MESSAGE</div>
+  <div data-untrusted id="t2">CANARY_LABEL_EMPTY</div>
+  <div data-untrusted-content-hint="true" id="t3">CANARY_HINT</div>
+  <div data-untrusted="weird-kind" id="t4">CANARY_UNKNOWN_KIND</div>
+  <div data-untrusted="false" id="not-a-label">Shown: data-untrusted is false.</div>
+
+  <div data-trusted class="staff-notes">
+    <h2>Staff notes</h2>
+    <div class="comment">Staff comment: refund approved.</div>
+    <div data-untrusted="comment" id="t5">Quoted customer text CANARY_LABEL_IN_TRUSTED</div>
+  </div>
+
+  <div class="internal">
+    <div class="review">Internal review by the quality team.</div>
+  </div>
+
+  <div class="guestbook-entry" id="x1">Guestbook: hello! CANARY_EXTRA</div>
+  <div class="guestbook-entry" data-untrusted="review" id="x2">Labeled guestbook entry CANARY_EXTRA_LABELED</div>
+  <div class="comment" id="c1">Plain comment CANARY_PLAIN_COMMENT</div>
+</body>
+</html>

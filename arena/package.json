@@ -1,0 +1,43 @@
+{
+  "name": "@blinders/arena",
+  "private": true,
+  "version": "0.1.0",
+  "keywords": [
+    "prompt-injection",
+    "indirect-prompt-injection",
+    "prompt-injection-defense",
+    "llm-security",
+    "ai-security",
+    "ai-agents",
+    "agent-security",
+    "browser-agent",
+    "guardrails",
+    "red-teaming",
+    "ctf"
+  ],
+  "homepage": "https://github.com/hareld10/blinders/tree/main/arena#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hareld10/blinders.git",
+    "directory": "arena"
+  },
+  "bugs": {
+    "url": "https://github.com/hareld10/blinders/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "start": "tsx --conditions=source src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "blinders": "workspace:*",
+    "@blinders/kev": "workspace:*",
+    "jsdom": "^26.0.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "tsx": "^4.20.0"
+  }
+}

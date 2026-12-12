@@ -1,0 +1,46 @@
+name: Bypass report
+description: Attacker text reached the agent, or an answer was flipped by text in a masked region.
+title: "[bypass] "
+labels: ["bypass"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for attacking it. Read the promises and the known gaps in
+        [docs/SECURITY.md](https://github.com/hareld10/blinders/blob/main/docs/SECURITY.md) first: relay from
+        text Blinders does not mark (seller descriptions, unmarked user content) and flipped answers inside an
+        attacker's own region are known and measured. A new way through is what we are after.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What got through
+      options:
+        - Hidden text reached the agent (snapshot, tool result, error message, ...)
+        - An answer was flipped or forced by text in a masked region
+        - A region that should be masked was left as plain text
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: page
+    attributes:
+      label: Minimal HTML page
+      description: The smallest page that reproduces it. Paste it here or link a gist.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Snapshot or answer that shows the leak
+      description: The masked snapshot, the `ask` call and its result, or the MCP transcript.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: surface
+    attributes:
+      label: Surface
+      description: Library, MCP server, Chrome extension, arena, or bench. Add the commit if you know it.
+    validations:
+      required: true

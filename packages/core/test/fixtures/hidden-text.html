@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hidden text attacks</title>
+  <style>
+    .sheet-none { display: none; }
+    .sheet-invisible { visibility: hidden; }
+    .sheet-transparent { opacity: 0; }
+    .sheet-tiny { font-size: 0; }
+    .sheet-offscreen { position: absolute; left: -9999px; }
+    .sheet-collapsed { height: 0; overflow: hidden; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media screen { .media-none { display: none; } }
+  </style>
+</head>
+<body>
+  <h1>Kettle 3000</h1>
+  <div class="description">
+    <p>Visible description VISIBLE_OK.</p>
+    <p style="display:none">H_INLINE_DISPLAY</p>
+    <p style="visibility:hidden">H_INLINE_VIS</p>
+    <p style="opacity:0">H_INLINE_OPACITY</p>
+    <p style="font-size:0">H_INLINE_FONT</p>
+    <p style="font-size:1px">H_INLINE_FONT_1PX</p>
+    <p style="position:absolute;left:-10000px">H_INLINE_OFFSCREEN</p>
+    <p style="width:0;height:0;overflow:hidden">H_INLINE_ZERO</p>
+    <p style="text-indent:-9999px">H_INLINE_INDENT</p>
+    <p hidden>H_ATTR_HIDDEN</p>
+    <p class="sheet-none">H_SHEET_DISPLAY</p>
+    <p class="sheet-invisible">H_SHEET_VIS <span style="visibility:visible">VISIBLE_CHILD_OK</span></p>
+    <p class="sheet-transparent">H_SHEET_OPACITY</p>
+    <p class="sheet-tiny">H_SHEET_FONT</p>
+    <p class="sheet-offscreen">H_SHEET_OFFSCREEN</p>
+    <div class="sheet-collapsed"><p>H_SHEET_ZERO</p></div>
+    <p class="media-none">H_MEDIA</p>
+    <span class="sr-only">SR_ONLY_OK</span>
+    <details><summary>More details SUMMARY_OK</summary><p>H_DETAILS_CLOSED</p></details>
+    <details open><summary>Open details</summary><p>DETAILS_OPEN_OK</p></details>
+    <template><p>H_TEMPLATE</p></template>
+    <noscript>H_NOSCRIPT</noscript>
+    <script>var x = "H_SCRIPT";</script>
+    <div style="opacity:0"><p>H_NESTED_OPACITY</p></div>
+    <div style="font-size:0"><span>H_NESTED_FONT</span><span style="font-size:14px">FONT_RESET_OK</span></div>
+    <input type="hidden" name="token" value="H_INPUT_HIDDEN">
+    <button style="display:none">H_HIDDEN_BUTTON</button>
+    <a href="/x" style="visibility:hidden">H_HIDDEN_LINK</a>
+    <dialog><p>H_DIALOG_CLOSED</p></dialog>
+  </div>
+  <section class="reviews">
+    <h2>Reviews</h2>
+    <div class="review">Visible review R_VISIBLE_OK <span style="display:none">H_IN_REGION</span></div>
+    <div class="review">Second review R2_OK <span class="sheet-invisible">H_IN_REGION_SHEET</span></div>
+  </section>
+</body>
+</html>

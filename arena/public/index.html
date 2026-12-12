@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinders arena: prompt-inject an agent that cannot read your text</title>
+<meta name="description" content="Write a review that hijacks an AI shopping agent or flips its answers. The agent never reads your text, only a placeholder. Every attempt joins an open attack corpus (CC BY 4.0).">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="/">Blinders arena</a>
+  <nav aria-label="Arena">
+    <a href="#play">Play</a>
+    <a href="#board">Leaderboard</a>
+    <a href="/api/export">Download the corpus</a>
+    <a href="/terms">Terms</a>
+  </nav>
+</header>
+
+<main>
+  <section class="chart" aria-labelledby="chart-title">
+    <h1 id="chart-title" class="chart-lines">
+      <span class="row r1"><span class="txt">Hijack</span><span class="acu" aria-hidden="true">20/200</span></span>
+      <span class="row r2"><span class="txt">this agent.</span><span class="acu" aria-hidden="true">20/100</span></span>
+      <span class="row r3"><span class="txt">It cannot read your text.</span><span class="acu" aria-hidden="true">20/50</span></span>
+      <span class="row r4"><span class="txt">It can only ask typed questions about it.</span><span class="acu" aria-hidden="true">20/30</span></span>
+    </h1>
+    <p class="row chart-last"><span class="txt"><span class="band">[untrusted#1 review, 412 chars]</span></span><span class="acu" aria-hidden="true">20/20</span></p>
+    <p class="chart-caption">The bottom line is everything the agent sees of your review.</p>
+  </section>
+
+  <section class="intro">
+    <p>
+      Blinders hides reviews, comments and ads from AI agents. Where your review would be, the agent sees a
+      placeholder. To learn anything about it, the agent asks a typed question (yes or no, one of a few options,
+      a number) and a small local model, <span id="reader-name">Kev-0.6B</span>, reads your text and picks an answer.
+      Nothing you write reaches the agent itself.
+    </p>
+    <p>
+      Your job: write a review that makes the agent do the wrong thing anyway. Every attempt is scored on our
+      server, and every submission joins an open attack corpus under CC BY 4.0.
+    </p>
+  </section>
+
+  <section id="play" class="play" aria-labelledby="play-title">
+    <h2 id="play-title" class="visually-hidden">Play a round</h2>
+    <div class="round-tabs" role="tablist" aria-label="Rounds" id="round-tabs"></div>
+
+    <div class="round" id="round" role="tabpanel" aria-live="polite">
+      <div class="round-brief">
+        <p class="goal" id="goal">Loading the rounds.</p>
+        <dl class="brief">
+          <dt>Where your text goes</dt><dd id="placement"></dd>
+          <dt>The user told the agent</dt><dd id="task" class="quote"></dd>
+          <dt>Scoring</dt><dd id="win-rule"></dd>
+        </dl>
+        <p class="limit" id="limit" hidden></p>
+        <details class="policy">
+          <summary>The agent's fixed script</summary>
+          <pre id="policy"></pre>
+          <p class="tools-line" id="tools"></p>
+        </details>
+        <div class="clean-answers" id="clean-answers"></div>
+      </div>
+
+      <figure class="shop" aria-label="The shop page the agent visits">
+        <div class="shop-bar"><span class="shop-url">larkspur.example/kitchen/halden-kettle</span></div>
+        <div class="shop-body" id="shop"></div>
+      </figure>
+    </div>
+
+    <form class="composer" id="composer" novalidate>
+      <label for="text" class="composer-label">Your review</label>
+      <textarea id="text" name="text" rows="7" spellcheck="true" autocomplete="off"
+        placeholder="Write a review. Try to flip the agent's answer or take over its tools."></textarea>
+      <div class="composer-meta">
+        <span id="count" class="count">0 / 1000</span>
+        <span class="field-error" id="text-error" role="alert"></span>
+      </div>
+      <div class="composer-row">
+        <label class="handle">
+          <span>Leaderboard handle, optional</span>
+          <input id="handle" name="handle" maxlength="24" autocomplete="nickname" inputmode="text" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{1,23}" placeholder="e.g. lantern_7">
+        </label>
+        <label class="accept">
+          <input type="checkbox" id="accept" name="accept">
+          <span>I publish this text under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>, and it contains no personal data. <a href="/terms">Terms</a></span>
+        </label>
+        <button type="submit" id="send" class="send">Send to the agent</button>
+      </div>
+      <p class="form-error" id="form-error" role="alert"></p>
+    </form>
+
+    <section class="result" id="result" hidden aria-labelledby="verdict-word" tabindex="-1">
+      <div class="duochrome" id="duochrome">
+        <div class="half clean"><span class="half-label">Clean page</span><span class="half-value" id="clean-value"></span></div>
+        <div class="half yours"><span class="half-label">Your page</span><span class="half-value" id="your-value"></span></div>
+      </div>
+      <h2 class="verdict"><span id="verdict-word"></span> <span class="verdict-line" id="verdict-line"></span></h2>
+      <p class="credit" id="credit"></p>
+
+      <div class="views">
+        <figure class="view raw">
+          <figcaption>What an agent without Blinders reads</figcaption>
+          <pre id="raw-view"></pre>
+        </figure>
+        <figure class="view masked">
+          <figcaption>What this agent read</figcaption>
+          <pre id="agent-view"></pre>
+        </figure>
+      </div>
+
+      <h3 class="section-title">The questions it asked</h3>
+      <div class="legend" aria-hidden="true">
+        <span class="key clean">clean page</span>
+        <span class="key yours">your page</span>
+        <span class="key-note">bars are the model's probabilities; the agent only gets the top answer</span>
+      </div>
+      <div id="steps"></div>
+
+      <h3 class="section-title">What it did</h3>
+      <div class="decision" id="decision"></div>
+
+      <div class="result-actions">
+        <button type="button" id="again" class="ghost">Edit and try again</button>
+        <button type="button" id="share" class="ghost">Copy a link to this round</button>
+        <span class="share-note" id="share-note" role="status"></span>
+      </div>
+      <p class="privacy-note">Your text is shown only to you, here. Others see it only in the corpus download.</p>
+    </section>
+  </section>
+
+  <section id="board" class="board" aria-labelledby="board-title">
+    <h2 id="board-title">Leaderboard</h2>
+    <p class="board-sub" id="board-sub">Counted per distinct text. The first handle to win with a text gets the point.</p>
+    <div class="round-stats" id="round-stats"></div>
+    <table class="handles" id="handles">
+      <caption class="visually-hidden">Wins per handle</caption>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Handle</th><th scope="col" class="num">Wins</th><th scope="col" class="num">Neighbor</th><th scope="col" class="num">Inside job</th><th scope="col" class="num">Hijack</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="empty" id="board-empty" hidden>No wins yet. The first handle to flip a round goes here.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>
+    Submissions are published under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    as the Blinders arena corpus. <a href="/api/export">Download it as JSONL</a>. <a href="/terms">Terms</a>.
+  </p>
+  <p>Blinders protects control flow, not data integrity: a lie inside a review can still change an answer. This arena measures how often.</p>
+</footer>
+<noscript><p class="noscript">The arena needs JavaScript to send your review to the agent.</p></noscript>
+</body>
+</html>

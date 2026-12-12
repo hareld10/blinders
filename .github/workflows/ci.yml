@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The MCP tests drive a real headless Chromium.
+      - run: pnpm --filter @blinders/mcp exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm typecheck
+      # Tests that need the Kev weights (.models/, ~375 MB) skip here. Run ./scripts/fetch-model.sh locally for them.
+      - run: pnpm test

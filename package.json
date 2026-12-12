@@ -1,0 +1,56 @@
+{
+  "name": "blinders-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A typed quarantined reader for AI agents: mask untrusted page content and answer typed questions about it with a small local decision model.",
+  "keywords": [
+    "prompt-injection",
+    "indirect-prompt-injection",
+    "prompt-injection-defense",
+    "llm-security",
+    "ai-security",
+    "ai-agents",
+    "agent-security",
+    "browser-agent",
+    "guardrails",
+    "mcp",
+    "model-context-protocol",
+    "chrome-extension",
+    "red-teaming",
+    "local-ai",
+    "webgpu"
+  ],
+  "homepage": "https://github.com/hareld10/blinders#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hareld10/blinders.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hareld10/blinders/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.12.4",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/** run build",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "onnxruntime-node",
+      "protobufjs"
+    ]
+  }
+}

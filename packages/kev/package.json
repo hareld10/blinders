@@ -1,0 +1,57 @@
+{
+  "name": "@blinders/kev",
+  "version": "0.1.0",
+  "description": "Kev decision-model reader for Blinders, running in the browser (WebGPU/WASM) or Node (CPU) through Transformers.js.",
+  "keywords": [
+    "prompt-injection",
+    "indirect-prompt-injection",
+    "prompt-injection-defense",
+    "llm-security",
+    "ai-security",
+    "ai-agents",
+    "agent-security",
+    "browser-agent",
+    "guardrails",
+    "kev",
+    "decision-model",
+    "transformers.js",
+    "onnx",
+    "webgpu",
+    "wasm",
+    "local-ai"
+  ],
+  "homepage": "https://github.com/hareld10/blinders/tree/main/packages/kev#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hareld10/blinders.git",
+    "directory": "packages/kev"
+  },
+  "bugs": {
+    "url": "https://github.com/hareld10/blinders/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --sourcemap --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "bench:latency": "tsx --conditions=source scripts/latency.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "blinders": "workspace:*"
+  },
+  "sideEffects": false
+}

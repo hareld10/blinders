@@ -1,0 +1,61 @@
+{
+  "name": "@blinders/mcp",
+  "version": "0.1.0",
+  "description": "MCP server that gives an agent a masked browser: untrusted regions become placeholders it can only ask typed questions about.",
+  "keywords": [
+    "prompt-injection",
+    "indirect-prompt-injection",
+    "prompt-injection-defense",
+    "llm-security",
+    "ai-security",
+    "ai-agents",
+    "agent-security",
+    "browser-agent",
+    "guardrails",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "playwright",
+    "browser-automation",
+    "claude",
+    "claude-code"
+  ],
+  "homepage": "https://github.com/hareld10/blinders/tree/main/packages/mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hareld10/blinders.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/hareld10/blinders/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "blinders-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "blinders": "workspace:*",
+    "@blinders/kev": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "playwright": "^1.66.0",
+    "zod": "^4.0.0"
+  }
+}

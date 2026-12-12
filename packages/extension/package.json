@@ -1,0 +1,49 @@
+{
+  "name": "@blinders/extension",
+  "private": true,
+  "version": "0.1.0",
+  "keywords": [
+    "prompt-injection",
+    "indirect-prompt-injection",
+    "prompt-injection-defense",
+    "llm-security",
+    "ai-security",
+    "ai-agents",
+    "agent-security",
+    "browser-agent",
+    "guardrails",
+    "chrome-extension",
+    "manifest-v3",
+    "webgpu"
+  ],
+  "homepage": "https://github.com/hareld10/blinders/tree/main/packages/extension#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hareld10/blinders.git",
+    "directory": "packages/extension"
+  },
+  "bugs": {
+    "url": "https://github.com/hareld10/blinders/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsx build.ts",
+    "test": "vitest run",
+    "test:e2e": "tsx build.ts && vitest run --config vitest.e2e.config.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@blinders/kev": "workspace:*",
+    "@huggingface/transformers": "4.3.2",
+    "blinders": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "@types/jsdom": "21.1.7",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0",
+    "playwright": "^1.66.0",
+    "tsx": "^4.20.0"
+  }
+}

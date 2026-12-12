@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Blinders agent harness</title>
+  </head>
+  <body>
+    <h1>Agent harness</h1>
+    <p>Calls the Blinders extension through chrome.runtime.sendMessage(extensionId, request).</p>
+    <script>
+      // ?ext=<extension id>
+      var EXT = new URLSearchParams(location.search).get("ext");
+      window.bf = function (request) {
+        return new Promise(function (resolve, reject) {
+          if (!window.chrome || !chrome.runtime || !chrome.runtime.sendMessage) {
+            reject(new Error("chrome.runtime is not exposed to this page (externally_connectable)"));
+            return;
+          }
+          chrome.runtime.sendMessage(EXT, request, function (response) {
+            var err = chrome.runtime.lastError;
+            if (err) reject(new Error(err.message));
+            else resolve(response);
+          });
+        });
+      };
+    </script>
+  </body>
+</html>

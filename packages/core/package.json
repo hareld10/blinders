@@ -1,0 +1,55 @@
+{
+  "name": "blinders",
+  "version": "0.1.0",
+  "description": "Mask untrusted page content from AI agents and answer typed questions about it.",
+  "keywords": [
+    "prompt-injection",
+    "indirect-prompt-injection",
+    "prompt-injection-defense",
+    "llm-security",
+    "ai-security",
+    "ai-agents",
+    "agent-security",
+    "browser-agent",
+    "guardrails",
+    "dom",
+    "masking",
+    "untrusted-content",
+    "quarantine",
+    "typed-answers"
+  ],
+  "homepage": "https://github.com/hareld10/blinders/tree/main/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hareld10/blinders.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/hareld10/blinders/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./iife": "./dist/blinders.iife.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "@types/jsdom": "^21.1.7"
+  }
+}

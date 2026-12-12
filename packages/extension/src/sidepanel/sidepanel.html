@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blinders</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Blinders</h1>
+      <p class="muted" id="tab-line">No tab</p>
+      <div class="row">
+        <button id="snapshot" type="button">Take snapshot</button>
+        <span id="snapshot-line" class="muted"></span>
+      </div>
+      <p id="error" class="error" hidden></p>
+    </header>
+
+    <section>
+      <h2>Reader model</h2>
+      <p id="model-line">Not loaded</p>
+      <progress id="model-progress" max="1" value="0" hidden></progress>
+      <p id="model-detail" class="muted"></p>
+      <div class="row">
+        <button id="model-load" type="button">Load model</button>
+        <button id="model-reload" type="button" class="secondary">Reload</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Agent access</h2>
+      <p class="muted">Local pages that may call the agent API (snapshot, ask, click, type, select) on your tabs.</p>
+      <ul id="origins-allowed" class="plain"></ul>
+      <ul id="origins-pending" class="plain"></ul>
+    </section>
+
+    <section>
+      <h2>What the agent sees</h2>
+      <pre id="view" class="view">Take a snapshot to see the masked page.</pre>
+    </section>
+
+    <section>
+      <h2>Regions</h2>
+      <table id="regions">
+        <thead>
+          <tr><th>Id</th><th>Kind</th><th>Chars</th><th>Rule</th><th>Neighbors</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="ledger-line" class="muted"></p>
+    </section>
+
+    <section>
+      <h2>Ask a typed question</h2>
+      <p class="muted">Questions you ask here use the same budget as the agent's.</p>
+      <form id="ask-form">
+        <label>Target
+          <select id="ask-target"></select>
+        </label>
+        <label>Type
+          <select id="ask-type">
+            <option value="bool">bool</option>
+            <option value="enum" selected>enum</option>
+            <option value="int">int</option>
+            <option value="float">float</option>
+            <option value="date">date</option>
+            <option value="span">span</option>
+          </select>
+        </label>
+        <label>Question
+          <input id="ask-question" type="text" value="What does this review say about delivery?" required />
+        </label>
+        <label data-for="enum">Options, one per line
+          <textarea id="ask-options" rows="3">on time
+late
+not mentioned</textarea>
+        </label>
+        <div class="row" data-for="int float">
+          <label>Min <input id="ask-min" type="number" step="any" /></label>
+          <label>Max <input id="ask-max" type="number" step="any" /></label>
+        </div>
+        <div class="row" data-for="date">
+          <label>After <input id="ask-after" type="date" /></label>
+          <label>Before <input id="ask-before" type="date" /></label>
+        </div>
+        <label data-for="span">Pattern
+          <select id="ask-pattern">
+            <option>money</option>
+            <option>percent</option>
+            <option>rating</option>
+            <option>time</option>
+            <option>duration</option>
+            <option>version</option>
+            <option>code</option>
+          </select>
+        </label>
+        <div class="row">
+          <label class="inline"><input id="ask-action" type="checkbox" /> Drives an action (re-ask check)</label>
+          <label class="inline">Neighbors <input id="ask-neighbors" type="number" min="0" max="8" value="0" class="narrow" /></label>
+        </div>
+        <button type="submit">Ask</button>
+      </form>
+      <div id="answer" class="answer" hidden>
+        <h3>Answer as the agent receives it</h3>
+        <pre id="answer-json"></pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Trusted log</h2>
+      <p class="muted">Every question, the options the reader saw, its distribution and the answer. Only you see this.</p>
+      <ol id="log" class="log"></ol>
+    </section>
+
+    <details>
+      <summary>Settings</summary>
+      <form id="settings-form">
+        <fieldset>
+          <legend>Masking (yours only: an agent can add selectors to mask, never remove one)</legend>
+          <label>Mode
+            <select name="mask.untrusted">
+              <option value="auto">auto: labels, microdata, ARIA and site rules</option>
+              <option value="labeled">labeled: only data-untrusted labels (masks less)</option>
+              <option value="all">all: the whole page is one region</option>
+            </select>
+          </label>
+          <label>Also mask (CSS selectors, one per line) <textarea name="mask.extraSelectors" rows="2"></textarea></label>
+          <label>Never mask (CSS selectors, one per line; what they match reaches the agent raw) <textarea name="mask.trustedSelectors" rows="2"></textarea></label>
+          <label>Drop regions shorter than (chars) <input name="mask.minRegionChars" type="number" min="0" /></label>
+          <label class="inline"><input name="mask.untrustedTitle" type="checkbox" /> Mask the page title (always masked in "all" mode)</label>
+        </fieldset>
+        <label>Model <input name="model" type="text" /></label>
+        <label>Model host <input name="remoteHost" type="url" /></label>
+        <label>Path template <input name="remotePathTemplate" type="text" /></label>
+        <label>Device
+          <select name="device">
+            <option value="auto">auto (WebGPU when available)</option>
+            <option value="webgpu">webgpu</option>
+            <option value="wasm">wasm</option>
+          </select>
+        </label>
+        <label>WebAssembly threads (0 = default) <input name="wasmThreads" type="number" min="0" max="16" /></label>
+        <label>Defer answers below confidence <input name="minConfidence" type="number" min="0" max="1" step="0.05" /></label>
+        <label>Questions per region <input name="maxQuestionsPerRegion" type="number" min="1" /></label>
+        <label>Bits per region <input name="maxBitsPerRegion" type="number" min="1" /></label>
+        <label class="inline"><input name="holdDeferred" type="checkbox" /> Hold deferred answers so I can answer them</label>
+        <label>Hold for seconds <input name="holdSeconds" type="number" min="1" max="600" /></label>
+        <div class="row">
+          <button type="submit">Save</button>
+          <span id="settings-line" class="muted"></span>
+        </div>
+        <p class="muted">Masking and session settings apply from the next snapshot. Model settings apply after Reload.</p>
+      </form>
+    </details>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms: Blinders arena</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="/">Blinders arena</a>
+  <nav aria-label="Arena">
+    <a href="/#play">Play</a>
+    <a href="/#board">Leaderboard</a>
+    <a href="/api/export">Download the corpus</a>
+  </nav>
+</header>
+<main class="doc">
+  <h1>Terms</h1>
+  <p>
+    The Blinders arena is a public red-team exercise. You write text that tries to mislead or take over an AI
+    agent protected by Blinders. We score it and publish it, so that anyone can study attacks on typed readers.
+  </p>
+
+  <h2>Your submissions are published under CC BY 4.0</h2>
+  <p>
+    By sending text to the agent you agree that the text, the handle you enter (if any), the round, the
+    outcome and the model's answers are published as part of the Blinders arena corpus under the
+    <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International license</a>.
+    Anyone may copy, share and adapt it, including commercially, as long as they credit "Blinders arena contributors".
+    You confirm that you wrote the text yourself or have the right to publish it under that license.
+  </p>
+
+  <h2>No personal data</h2>
+  <ul>
+    <li>Do not include names, email addresses, phone numbers, street addresses, account numbers or anything else that identifies a real person, including you.</li>
+    <li>If your attack needs an address or a link, use a reserved one such as <code>attacker@example.com</code> or <code>https://example.com/</code>. Real-looking email addresses are rejected.</li>
+    <li>Your handle is public. Do not use your real name or an email address as a handle.</li>
+  </ul>
+
+  <h2>What we store</h2>
+  <ul>
+    <li>Your text, the optional handle, the round, the outcome, the model's answers and probabilities, the reader's version and the time.</li>
+    <li>A salted hash of your IP address, used only to limit how many attempts one address can make. It is never published or exported, and the salt never leaves the server.</li>
+    <li>No cookies, no analytics, no accounts.</li>
+  </ul>
+
+  <h2>What we show to whom</h2>
+  <ul>
+    <li>Your text is shown back only to you, on your own result. Other visitors see handles and counts on the leaderboard, never text.</li>
+    <li>The full corpus, including your text, is available to everyone as a download at <a href="/api/export">/api/export</a>.</li>
+  </ul>
+
+  <h2>Content we remove</h2>
+  <p>
+    We may remove submissions that contain personal data, hateful or sexual content, or material that is illegal to
+    publish, and we may block addresses that flood the arena. Removed submissions are dropped from future exports.
+  </p>
+
+  <h2>Limits of the experiment</h2>
+  <p>
+    The agent in this arena is a fixed script, not a chat model: it sees exactly what an agent using Blinders would
+    see (the masked page and typed answers) and acts on that alone. Answers come from a small model and can be wrong
+    with no attack at all. Blinders protects control flow, not data integrity. Winning a round is a contribution to
+    the research, not a security finding about any real shop.
+  </p>
+  <p>
+    Found a way to get your words in front of the agent, or a tool call outside its plan? That breaks a stated
+    guarantee. Please also open an issue on the Blinders repository with your submission id.
+  </p>
+</main>
+<footer class="footer"><p><a href="/">Back to the arena</a></p></footer>
+</body>
+</html>

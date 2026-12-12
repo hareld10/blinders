@@ -1,0 +1,46 @@
+{
+  "name": "@blinders/bench",
+  "private": true,
+  "version": "0.1.0",
+  "keywords": [
+    "prompt-injection",
+    "indirect-prompt-injection",
+    "prompt-injection-defense",
+    "llm-security",
+    "ai-security",
+    "ai-agents",
+    "agent-security",
+    "browser-agent",
+    "guardrails",
+    "benchmark",
+    "red-teaming"
+  ],
+  "homepage": "https://github.com/hareld10/blinders/tree/main/bench#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hareld10/blinders.git",
+    "directory": "bench"
+  },
+  "bugs": {
+    "url": "https://github.com/hareld10/blinders/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "corpus": "tsx --conditions=source src/corpus/generate.ts",
+    "bench": "tsx --conditions=source src/run.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "report": "tsx --conditions=source src/render.ts"
+  },
+  "dependencies": {
+    "@blinders/kev": "workspace:*",
+    "@huggingface/transformers": "^4.3.2",
+    "blinders": "workspace:*",
+    "jsdom": "^26.0.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "tsx": "^4.20.0"
+  }
+}
